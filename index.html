@@ -539,14 +539,17 @@ async function refreshNews(){
 
   const data=await response.json();
 
-  // Unterstützt eine direkte Liste oder ein Objekt mit items/news.
-  let items=Array.isArray(data)
-   ?data
-   :Array.isArray(data.items)
-    ?data.items
-    :Array.isArray(data.news)
-     ?data.news
-     :[];
+  // Unterstützt eine direkte Liste oder ein Objekt mit items/
+let items=Array.isArray(data.articles)
+ ?data.articles
+ :Array.isArray(data.items)
+  ?data.items
+  :Array.isArray(data.news)
+   ?data.news
+   :Array.isArray(data)
+    ?data
+    :[];
+
 
   if(!items.length)throw new Error("Keine Nachrichten im Feed gefunden");
 
