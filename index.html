@@ -527,52 +527,59 @@ async function refreshNews(){
  const b=$("loadNews");
  b.disabled=true;
  b.textContent="Lade Nachrichten …";
- $("newsStatus").textContent="Live-Abruf läuft …";
+ $("newsStatus").textContent="Diagnose: Abruf gestartet …";
 
  try{
-  const response=await fetch(
-   PROXY_URL.replace(/\/$/,"")+"/news",
-   {cache:"no-store"}
-  );
+  const url=PROXY_URL.replace(/\/$/,"")+"/news";
+  $("newsStatus").textContent="Diagnose: Verbinde mit Worker …";
+
+  const response=await fetch(url,{cache:"no-store"});
 
   if(!response.ok)throw new Error("HTTP "+response.status);
 
+  $("newsStatus").textContent="Diagnose: Antwort erhalten, lese JSON …";
+
   const data=await response.json();
-  console.log("NEWS-DATEN:",data);
 
-  // Unterstützt eine direkte Liste oder ein Objekt mit items/
-let items=Array.isArray(data.articles)
- ?data.articles
- :Array.isArray(data.items)
-  ?data.items
-  :Array.isArray(data.news)
-   ?data.news
-   :Array.isArray(data)
-    ?data
-    :[];
+  const items=Array.isArray(data.articles)
+   ?data.articles
+   :Array.isArray(data.items)
+    ?data.items
+    :Array.isArray(data.news)
+     ?data.news
+     :Array.isArray(data)
+      ?data
+      :[];
 
+  $("newsStatus").textContent=
+   "Diagnose: "+items.length+
+   " Nachrichten erkannt. Darstellung wird gestartet …";
 
-  if(!items.length)throw new Error("Keine Nachrichten im Feed gefunden");
+  if(!items.length){
+   throw new Error("Keine Artikel im Datenfeld gefunden. Felder: "+
+    Object.keys(data).join(", "));
+  }
 
   showNews(items);
   saveNews(items);
 
   $("newsStatus").textContent=
-   "Live-Daten empfangen · "+
+   "Live: "+items.length+" Nachrichten empfangen · "+
    new Date().toLocaleTimeString("de-AT");
 
  }catch(e){
-  $("newsStatus").textContent="Live-Abruf fehlgeschlagen: "+e.message;
+  $("newsStatus").textContent="DIAGNOSE – Fehler: "+e.message;
 
   if(!showCachedNews()){
    $("newsList").innerHTML=
-    '<div class="empty">Keine Nachrichten verfügbar. Bitte Verbindung prüfen und erneut versuchen.</div>';
+    '<div class="empty">Keine Nachrichten verfügbar.</div>';
   }
  }
 
  b.disabled=false;
  b.textContent="Nachrichten aktualisieren";
 }
+
 
 $("loadNews").onclick=refreshNews;
 
