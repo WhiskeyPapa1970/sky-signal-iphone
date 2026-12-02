@@ -538,6 +538,7 @@ async function refreshNews(){
   if(!response.ok)throw new Error("HTTP "+response.status);
 
   const data=await response.json();
+  console.log("NEWS-DATEN:",data);
 
   // Unterstützt eine direkte Liste oder ein Objekt mit items/
 let items=Array.isArray(data.articles)
