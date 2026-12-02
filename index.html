@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="de">
 <head>
@@ -10,151 +11,758 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Sky & Signal</title>
+
 <style>
-:root{color-scheme:dark;--bg:#08111f;--surface:#101d2e;--surface2:#16263a;--stroke:#263b53;--text:#edf5ff;--muted:#9aadc3;--cyan:#64d9e8;--green:#71d6a2;--amber:#f2c16d;--red:#f18b8b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#11243a 0%,var(--bg) 42%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-header{padding:calc(17px + env(safe-area-inset-top)) 19px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #21364b;background:#08111feF;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
-.logo{font-size:16px;font-weight:850;letter-spacing:.13em}.logo b{color:var(--cyan)}.sub{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.04em}.live{font-size:10px;color:var(--green);border:1px solid #2b604f;padding:5px 8px;border-radius:20px}
-main{max-width:760px;margin:auto;padding:19px 15px 20px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:.13em;text-transform:uppercase;font-weight:750}.heading{font-size:27px;line-height:1.15;margin:5px 0 5px;font-weight:780}.intro{color:var(--muted);font-size:13px;margin:0 0 17px}
-.panel{background:linear-gradient(145deg,#14253a,#0f1b2b);border:1px solid var(--stroke);border-radius:17px;padding:16px;margin:0 0 13px;box-shadow:0 8px 25px #0002}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel h2{font-size:15px;margin:0;font-weight:700}.tag{font-size:10px;color:var(--cyan);background:#15364a;padding:4px 8px;border-radius:20px}
-button{font:inherit;color:var(--text);background:#17374a;border:1px solid #326076;border-radius:11px;padding:11px 13px;min-height:42px;font-weight:650;cursor:pointer}
-button:active{transform:scale(.985)}button.secondary{background:#142235;border-color:var(--stroke)}button.full{width:100%}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero .airport{font-size:36px;font-weight:850;letter-spacing:.02em}.hero .airport small{font-size:13px;color:var(--muted);font-weight:500}.hero-icon{font-size:32px;background:#17374a;border-radius:15px;padding:12px}
-.status{font-size:13px;color:var(--muted);margin-top:4px}.raw{background:#081321;border:1px solid #243950;border-radius:11px;padding:12px;font:12px/1.6 ui-monospace,SFMono-Regular,monospace;overflow-wrap:anywhere;color:#c8eaf1;min-height:52px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.kpi{background:#0c1929;border:1px solid #20364d;border-radius:12px;padding:11px}.kpi label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.kpi strong{display:block;font-size:19px;margin-top:3px}
-.note{font-size:12px;color:var(--muted)}.warning{color:var(--amber)}.good{color:var(--green)}
-.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:9px 9px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#091321f2;border-top:1px solid #263b53;backdrop-filter:blur(18px)}
-.tab{background:transparent;border:1px solid transparent;color:var(--muted);padding:8px 3px;min-height:58px;border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.tab .ico{font-size:19px}.tab.active{color:var(--cyan);background:#153247;border-color:#28566b}
-.section{display:none}.section.active{display:block}
-.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
-input,textarea,select{width:100%;font:inherit;color:var(--text);background:#091625;border:1px solid #2a4058;border-radius:10px;padding:11px;margin:4px 0 11px}textarea{min-height:90px;resize:vertical}label{font-size:11px;color:var(--muted)}
-.item{padding:11px 0;border-bottom:1px solid #26384d}.item:last-child{border:0}.item strong{font-size:13px}.item p{margin:3px 0 0;color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.check{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #26384d;font-size:13px}.check:last-child{border:0}.check b{font-size:12px;color:var(--amber)}
-.empty{color:var(--muted);font-size:13px;padding:8px 0}.foot{font-size:10px;color:#8094aa;text-align:center;padding:8px 12px 20px}
+:root{
+ color-scheme:dark;
+ --bg:#08111f;
+ --surface:#101d2e;
+ --surface2:#16263a;
+ --stroke:#263b53;
+ --text:#edf5ff;
+ --muted:#9aadc3;
+ --cyan:#64d9e8;
+ --green:#71d6a2;
+ --amber:#f2c16d;
+ --red:#f18b8b
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(155deg,#11243a 0%,var(--bg) 42%);
+ color:var(--text);
+ font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;
+ padding-bottom:calc(92px + env(safe-area-inset-bottom))
+}
+header{
+ padding:calc(17px + env(safe-area-inset-top)) 19px 16px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #21364b;
+ background:#08111feF;
+ position:sticky;
+ top:0;
+ z-index:5;
+ backdrop-filter:blur(16px)
+}
+.logo{font-size:16px;font-weight:850;letter-spacing:.13em}
+.logo b{color:var(--cyan)}
+.sub{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.04em}
+.live{
+ font-size:10px;
+ color:var(--green);
+ border:1px solid #2b604f;
+ padding:5px 8px;
+ border-radius:20px
+}
+main{max-width:760px;margin:auto;padding:19px 15px 20px}
+.eyebrow{
+ font-size:11px;
+ color:var(--cyan);
+ letter-spacing:.13em;
+ text-transform:uppercase;
+ font-weight:750
+}
+.heading{font-size:27px;line-height:1.15;margin:5px 0;font-weight:780}
+.intro{color:var(--muted);font-size:13px;margin:0 0 17px}
+.panel{
+ background:linear-gradient(145deg,#14253a,#0f1b2b);
+ border:1px solid var(--stroke);
+ border-radius:17px;
+ padding:16px;
+ margin:0 0 13px;
+ box-shadow:0 8px 25px #0002
+}
+.panelhead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:12px
+}
+.panel h2{font-size:15px;margin:0;font-weight:700}
+.tag{
+ font-size:10px;
+ color:var(--cyan);
+ background:#15364a;
+ padding:4px 8px;
+ border-radius:20px
+}
+button{
+ font:inherit;
+ color:var(--text);
+ background:#17374a;
+ border:1px solid #326076;
+ border-radius:11px;
+ padding:11px 13px;
+ min-height:42px;
+ font-weight:650;
+ cursor:pointer
+}
+button:disabled{opacity:.55}
+button:active{transform:scale(.985)}
+button.secondary{background:#142235;border-color:var(--stroke)}
+button.full{width:100%}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero .airport{font-size:36px;font-weight:850;letter-spacing:.02em}
+.hero .airport small{font-size:13px;color:var(--muted);font-weight:500}
+.hero-icon{font-size:32px;background:#17374a;border-radius:15px;padding:12px}
+.status{font-size:13px;color:var(--muted);margin-top:4px}
+.raw{
+ background:#081321;
+ border:1px solid #243950;
+ border-radius:11px;
+ padding:12px;
+ font:12px/1.6 ui-monospace,SFMono-Regular,monospace;
+ overflow-wrap:anywhere;
+ color:#c8eaf1;
+ min-height:52px
+}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.kpi{background:#0c1929;border:1px solid #20364d;border-radius:12px;padding:11px}
+.kpi label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi strong{display:block;font-size:19px;margin-top:3px}
+.note{font-size:12px;color:var(--muted)}
+.warning{color:var(--amber)}
+.good{color:var(--green)}
+.row{display:flex;gap:8px}
+.row>*{flex:1;min-width:0}
+input,textarea,select{
+ width:100%;
+ font:inherit;
+ color:var(--text);
+ background:#091625;
+ border:1px solid #2a4058;
+ border-radius:10px;
+ padding:11px;
+ margin:4px 0 11px
+}
+textarea{min-height:90px;resize:vertical}
+label{font-size:11px;color:var(--muted)}
+.item{padding:11px 0;border-bottom:1px solid #26384d}
+.item:last-child{border:0}
+.item strong{font-size:13px}
+.item p{
+ margin:3px 0 0;
+ color:var(--muted);
+ font-size:12px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere
+}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+.foot{font-size:10px;color:#8094aa;text-align:center;padding:8px 12px 20px}
 .hidden{display:none!important}
+.section{display:none}
+.section.active{display:block}
+.tabs{
+ position:fixed;
+ z-index:10;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:9px 9px calc(9px + env(safe-area-inset-bottom));
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ background:#091321f2;
+ border-top:1px solid #263b53;
+ backdrop-filter:blur(18px)
+}
+.tab{
+ background:transparent;
+ border:1px solid transparent;
+ color:var(--muted);
+ padding:8px 3px;
+ min-height:58px;
+ border-radius:12px;
+ font-size:11px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:3px
+}
+.tab .ico{font-size:19px}
+.tab.active{color:var(--cyan);background:#153247;border-color:#28566b}
+.news-card{
+ background:#0c1929;
+ border:1px solid #263b53;
+ border-radius:13px;
+ padding:13px;
+ margin-bottom:10px
+}
+.news-card:last-child{margin-bottom:0}
+.news-meta{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ font-size:10px;
+ color:var(--cyan);
+ margin-bottom:7px
+}
+.news-title{
+ font-size:15px;
+ line-height:1.35;
+ font-weight:750;
+ margin:0 0 7px
+}
+.news-description{
+ font-size:12px;
+ color:var(--muted);
+ margin:0 0 10px;
+ overflow-wrap:anywhere
+}
+.news-link{
+ color:var(--cyan);
+ text-decoration:none;
+ font-size:12px;
+ font-weight:700
+}
+.news-link:active{opacity:.7}
+.source-note{font-size:11px;color:var(--muted);margin-top:10px}
 </style>
 </head>
+
 <body>
-<header><div><div class="logo">SKY <b>&</b> SIGNAL</div><div class="sub">PERSÖNLICHE BEOBACHTUNGSZENTRALE</div></div><div class="live">● iPHONE EDITION</div></header>
+
+<header>
+ <div>
+  <div class="logo">SKY <b>&</b> SIGNAL</div>
+  <div class="sub">PERSÖNLICHE BEOBACHTUNGSZENTRALE</div>
+ </div>
+ <div class="live">● LIVE MONITOR</div>
+</header>
+
 <main>
-<section class="section active" id="aviation">
-<div class="eyebrow">01 / Luftfahrt</div><div class="heading">Aviation Monitor</div><p class="intro">Flughafen Wien-Schwechat · Wetter und Flugverkehr auf einen Blick</p>
-<div class="panel">
- <div class="panelhead"><h2>Flughafenstatus</h2><span class="tag">ICAO · LOWW</span></div>
- <div class="hero"><div><div class="airport">LOWW <small>Wien</small></div><div class="status" id="metarStatus">METAR noch nicht geladen</div></div><div class="hero-icon">✈️</div></div>
- <div style="height:13px"></div><button class="full" id="loadMetar">METAR / TAF aktualisieren</button>
-</div>
-<div class="panel"><div class="panelhead"><h2>Letzter METAR-Bericht</h2><span class="tag" id="metarStamp">—</span></div>
- <div class="raw" id="metarRaw">Tippe auf „METAR jetzt abrufen“. Dafür wird eine Internetverbindung benötigt.</div>
- <p class="note" id="metarDecoded">Eine kurze Erklärung der Meldung erscheint hier.</p>
-</div>
 
-<div class="panel"><div class="panelhead"><h2>Aktuelle TAF-Prognose</h2><span class="tag" id="tafStamp">—</span></div>
- <div class="raw" id="tafRaw">TAF noch nicht geladen.</div>
- <p class="note" id="tafStatus">Wird gemeinsam mit dem METAR aktualisiert.</p>
-</div>
-<div class="panel"><div class="panelhead"><h2>Direktzugriff</h2><span class="tag">Externe Quellen</span></div>
- <div class="row"><button class="secondary" onclick="openLink('https://www.flightradar24.com/airport/vie')">Flugverkehr</button><button class="secondary" onclick="openLink('https://metar-taf.com/LOWW')">METAR / TAF</button></div>
- <div style="height:8px"></div><button class="secondary full" onclick="openLink('https://www.aviationweather.gov/')">Aviation Weather öffnen</button>
-</div>
-<div class="panel"><h2>Wetter-Kürzel</h2><div class="kpis"><div class="kpi"><label>CAVOK</label><strong>Gute Sicht</strong></div><div class="kpi"><label>NOSIG</label><strong>Keine Änderung</strong></div></div><p class="note">Diese Begriffe sind nur eine Orientierung. Für reale Flugentscheidungen gelten offizielle und aktuelle Luftfahrtinformationen.</p></div>
+<!-- LIVE INFORMATION -->
+<section class="section active" id="live">
+
+ <div class="eyebrow">01 / Weltgeschehen</div>
+ <div class="heading">Live Information</div>
+ <p class="intro">Aktuelle Nachrichten und Ereignisse aus verlässlichen Quellen.</p>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Nachrichtenübersicht</h2>
+   <span class="tag">LIVE FEED</span>
+  </div>
+
+  <div class="status" id="newsStatus">Nachrichten werden geladen …</div>
+  <div style="height:12px"></div>
+  <button class="full" id="loadNews">Nachrichten aktualisieren</button>
+  <div style="height:14px"></div>
+  <div id="newsList" class="empty">Warte auf Nachrichten …</div>
+
+  <p class="source-note">
+   Quellen: ORF und Reuters-Suchfeed über Google News RSS.
+   Die Originalmeldungen sind über den jeweiligen Link erreichbar.
+  </p>
+ </div>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Quellen und Transparenz</h2>
+   <span class="tag">INFORMATION</span>
+  </div>
+  <div class="item">
+   <strong>ORF</strong>
+   <p>Österreichischer Rundfunk · Nachrichten-RSS</p>
+  </div>
+  <div class="item">
+   <strong>Reuters</strong>
+   <p>Internationale Nachrichtenagentur · hier über eine Google-News-RSS-Suche eingebunden, nicht über einen offiziellen Reuters-RSS-Feed.</p>
+  </div>
+  <p class="note">
+   Veröffentlichungszeit und Quelle werden bei jeder Meldung angezeigt.
+   Ein RSS-Eintrag ist keine unabhängige Bestätigung des Inhalts.
+  </p>
+ </div>
+
 </section>
 
-<section class="section" id="security">
-<div class="eyebrow">02 / Schutz</div><div class="heading">Security Center</div><p class="intro">Sicherheitswissen und ein persönliches Vorfall-Notizbuch</p>
-<div class="panel"><div class="panelhead"><h2>Deine Sicherheits-Checkliste</h2><span class="tag">Manuelle Kontrolle</span></div>
-<div class="check"><span>iOS aktuell halten</span><b>Prüfen</b></div><div class="check"><span>Apple-ID mit 2FA</span><b>Prüfen</b></div><div class="check"><span>Unbekannte Profile / VPNs</span><b>Prüfen</b></div><div class="check"><span>App-Berechtigungen</span><b>Prüfen</b></div><div class="check"><span>iCloud-Backup</span><b>Prüfen</b></div>
-<p class="note">Auf dem iPhone kann diese Web-App keine vollständige Gerätesicherheitsprüfung durchführen. Sie liest keine Systemdaten aus und ersetzt keine iOS-Sicherheitsfunktionen.</p>
-</div>
-<div class="panel"><h2>Wichtige iPhone-Einstellungen</h2><div class="item"><strong>Softwareupdate</strong><p>Einstellungen → Allgemein → Softwareupdate</p></div><div class="item"><strong>App-Datenschutz</strong><p>Einstellungen → Datenschutz & Sicherheit</p></div><div class="item"><strong>Apple-ID</strong><p>Einstellungen → dein Name → Anmeldung & Sicherheit</p></div></div>
-<div class="panel"><h2>Vorfall-Notiz</h2><label for="incident">Verdächtige Nachricht, Anruf oder Beobachtung</label><textarea id="incident" placeholder="Datum, was passiert ist, welche Meldung angezeigt wurde …"></textarea><button class="full" id="saveIncident">Notiz lokal speichern</button><p class="note" id="incidentState">Die Notiz bleibt in diesem Browser auf diesem iPhone.</p></div>
+<!-- AVIATION -->
+<section class="section" id="aviation">
+
+ <div class="eyebrow">02 / Luftfahrt</div>
+ <div class="heading">Aviation Monitor</div>
+ <p class="intro">Flughafen Wien-Schwechat · Wetter und Flugverkehr auf einen Blick</p>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Flughafenstatus</h2>
+   <span class="tag">ICAO · LOWW</span>
+  </div>
+  <div class="hero">
+   <div>
+    <div class="airport">LOWW <small>Wien</small></div>
+    <div class="status" id="metarStatus">METAR noch nicht geladen</div>
+   </div>
+   <div class="hero-icon">✈️</div>
+  </div>
+  <div style="height:13px"></div>
+  <button class="full" id="loadMetar">METAR / TAF aktualisieren</button>
+ </div>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Letzter METAR-Bericht</h2>
+   <span class="tag" id="metarStamp">—</span>
+  </div>
+  <div class="raw" id="metarRaw">METAR noch nicht geladen.</div>
+  <p class="note" id="metarDecoded">Eine kurze Erklärung der Meldung erscheint hier.</p>
+ </div>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Aktuelle TAF-Prognose</h2>
+   <span class="tag" id="tafStamp">—</span>
+  </div>
+  <div class="raw" id="tafRaw">TAF noch nicht geladen.</div>
+  <p class="note" id="tafStatus">Wird gemeinsam mit dem METAR aktualisiert.</p>
+ </div>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Direktzugriff</h2>
+   <span class="tag">Externe Quellen</span>
+  </div>
+  <div class="row">
+   <button class="secondary" onclick="openLink('https://www.flightradar24.com/airport/vie')">Flugverkehr</button>
+   <button class="secondary" onclick="openLink('https://metar-taf.com/LOWW')">METAR / TAF</button>
+  </div>
+  <div style="height:8px"></div>
+  <button class="secondary full" onclick="openLink('https://www.aviationweather.gov/')">Aviation Weather öffnen</button>
+ </div>
+
+ <div class="panel">
+  <h2>Wetter-Kürzel</h2>
+  <div class="kpis">
+   <div class="kpi"><label>CAVOK</label><strong>Gute Sicht</strong></div>
+   <div class="kpi"><label>NOSIG</label><strong>Keine Änderung</strong></div>
+  </div>
+  <p class="note">Diese Begriffe sind nur eine Orientierung. Für reale Flugentscheidungen gelten offizielle und aktuelle Luftfahrtinformationen.</p>
+ </div>
+
 </section>
 
+<!-- SIGNAL LAB -->
 <section class="section" id="lab">
-<div class="eyebrow">03 / Forschung</div><div class="heading">Signal Lab</div><p class="intro">Dein persönliches Logbuch für Funk, SDR und Wetterbeobachtungen</p>
-<div class="panel"><h2>Neue Beobachtung</h2>
-<label for="obsType">Kategorie</label><select id="obsType"><option>Flugfunk / Beobachtung</option><option>SDR / Spektrum</option><option>Wetter</option><option>Sonstiges</option></select>
-<label for="obsFreq">Frequenz (optional)</label><input id="obsFreq" placeholder="z. B. 123.450 MHz">
-<label for="obsText">Beobachtung</label><textarea id="obsText" placeholder="Was hast du gehört, gesehen oder gemessen?"></textarea>
-<button class="full" id="addObs">Eintrag speichern</button></div>
-<div class="panel"><div class="panelhead"><h2>Beobachtungsbuch</h2><button class="secondary" id="exportLog">CSV exportieren</button></div><div id="logList" class="empty">Noch keine Einträge.</div></div>
-<div class="panel"><h2>Werkzeugkiste</h2><div class="item"><strong>SDR# / RTL-SDR</strong><p>Für die eigentliche Funkempfangs-Hardware ist ein kompatibler Rechner oder ein passender SDR-Server nötig.</p></div><div class="item"><strong>Beobachtungsprinzip</strong><p>Frequenz, Uhrzeit, Empfangsort und kurze Beobachtung notieren. Lieber wenige saubere Einträge als alles sammeln.</p></div></div>
+
+ <div class="eyebrow">03 / Forschung</div>
+ <div class="heading">Signal Lab</div>
+ <p class="intro">Dein persönliches Logbuch für Funk, SDR und Wetterbeobachtungen</p>
+
+ <div class="panel">
+  <h2>Neue Beobachtung</h2>
+
+  <label for="obsType">Kategorie</label>
+  <select id="obsType">
+   <option>Flugfunk / Beobachtung</option>
+   <option>SDR / Spektrum</option>
+   <option>Wetter</option>
+   <option>Sonstiges</option>
+  </select>
+
+  <label for="obsFreq">Frequenz (optional)</label>
+  <input id="obsFreq" placeholder="z. B. 123.450 MHz">
+
+  <label for="obsText">Beobachtung</label>
+  <textarea id="obsText" placeholder="Was hast du gehört, gesehen oder gemessen?"></textarea>
+
+  <button class="full" id="addObs">Eintrag speichern</button>
+ </div>
+
+ <div class="panel">
+  <div class="panelhead">
+   <h2>Beobachtungsbuch</h2>
+   <button class="secondary" id="exportLog">CSV exportieren</button>
+  </div>
+  <div id="logList" class="empty">Noch keine Einträge.</div>
+ </div>
+
+ <div class="panel">
+  <h2>Werkzeugkiste</h2>
+  <div class="item">
+   <strong>SDR# / RTL-SDR</strong>
+   <p>Für die eigentliche Funkempfangs-Hardware ist ein kompatibler Rechner oder ein passender SDR-Server nötig.</p>
+  </div>
+  <div class="item">
+   <strong>Beobachtungsprinzip</strong>
+   <p>Frequenz, Uhrzeit, Empfangsort und kurze Beobachtung notieren. Lieber wenige saubere Einträge als alles sammeln.</p>
+  </div>
+ </div>
+
 </section>
+
 </main>
-<div class="foot">Sky & Signal · privater Prototyp · Keine zertifizierte Luftfahrt- oder Sicherheitssoftware</div>
+
+<div class="foot">
+ Sky & Signal · privater Prototyp · Keine zertifizierte Luftfahrtsoftware
+</div>
+
 <nav class="tabs" aria-label="Hauptnavigation">
-<button class="tab active" data-target="aviation"><span class="ico">✈️</span>Aviation</button>
-<button class="tab" data-target="security"><span class="ico">🛡️</span>Security</button>
-<button class="tab" data-target="lab"><span class="ico">〰️</span>Signal Lab</button>
+ <button class="tab active" data-target="live">
+  <span class="ico">◉</span>Live
+ </button>
+ <button class="tab" data-target="aviation">
+  <span class="ico">✈️</span>Aviation
+ </button>
+ <button class="tab" data-target="lab">
+  <span class="ico">〰️</span>Signal Lab
+ </button>
 </nav>
+
 <script>
 const $=id=>document.getElementById(id);
-// Adresse des Vermittlungsdienstes nach dessen Einrichtung eintragen:
-const PROXY_URL = "https://sky-signal-loww.a-reisenauer70.workers.dev";
-function openLink(url){window.open(url,'_blank','noopener')}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.target));window.scrollTo({top:0,behavior:'smooth'});}));
-function explain(s){const out=[];let w=s.match(/\b( VRB|\d{3})(\d{2,3})(G\d{2,3})?KT\b/);if(w)out.push('Wind: '+w[1].trim()+'° mit '+w[2]+' kt'+(w[3]?' Böen '+w[3].slice(1)+' kt':''));let td=s.match(/\b(M?\d{2})\/(M?\d{2})\b/);if(td)out.push('Temperatur '+td[1].replace('M','−')+' °C, Taupunkt '+td[2].replace('M','−')+' °C');if(s.includes('CAVOK'))out.push('CAVOK: gemeldete Sicht mindestens 10 km und keine relevanten Wetter- oder Wolkenhindernisse.');if(s.includes('NOSIG'))out.push('NOSIG: in den nächsten zwei Stunden keine signifikante Änderung erwartet.');if(/\bRA\b/.test(s))out.push('Regen gemeldet.');if(/\bSN\b/.test(s))out.push('Schnee gemeldet.');return out.length?out.join(' · '):'Automatische Erklärung begrenzt – bitte Rohmeldung beachten.'}
+
+const PROXY_URL="https://sky-signal-loww.a-reisenauer70.workers.dev";
+
+function openLink(url){
+ window.open(url,"_blank","noopener");
+}
+
+// NAVIGATION
+document.querySelectorAll(".tab").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>
+   x.classList.toggle("active",x===b)
+  );
+  document.querySelectorAll(".section").forEach(x=>
+   x.classList.toggle("active",x.id===b.dataset.target)
+  );
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
+});
+
+// SICHERE TEXTDARSTELLUNG
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function cleanText(s){
+ return String(s??"").replace(/<[^>]*>/g,"").trim();
+}
+
+// NEWS
+function saveNews(items){
+ try{
+  localStorage.setItem("ss_news",JSON.stringify({
+   items,
+   at:new Date().toISOString()
+  }));
+ }catch(e){}
+}
+
+function showNews(items){
+ const list=$("newsList");
+
+ if(!items || !items.length){
+  list.innerHTML='<div class="empty">Zurzeit sind keine Nachrichten verfügbar.</div>';
+  return;
+ }
+
+ const sorted=items.slice().sort((a,b)=>{
+  const da=Date.parse(a.published||"")||0;
+  const db=Date.parse(b.published||"")||0;
+  return db-da;
+ });
+
+ list.innerHTML=sorted.slice(0,40).map(item=>{
+  const title=cleanText(item.title||"Ohne Überschrift");
+  const source=cleanText(item.source||"Nachrichtenquelle");
+  const description=cleanText(item.description||"");
+  const published=item.published||"";
+  const date=Date.parse(published);
+  const dateText=date
+   ?new Date(date).toLocaleString("de-AT")
+   :"Zeitangabe nicht verfügbar";
+
+  let link="#";
+  try{
+   const u=new URL(item.link);
+   if(u.protocol==="https:"||u.protocol==="http:")link=u.href;
+  }catch(e){}
+
+  return `
+   <article class="news-card">
+    <div class="news-meta">
+     <span>${esc(source)}</span>
+     <span>${esc(dateText)}</span>
+    </div>
+    <h3 class="news-title">${esc(title)}</h3>
+    ${description?`<p class="news-description">${esc(description)}</p>`:""}
+    ${link!=="#"
+     ?`<a class="news-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Originalmeldung öffnen ↗</a>`
+     :""}
+   </article>
+  `;
+ }).join("");
+}
+
+function showCachedNews(){
+ try{
+  const cached=JSON.parse(localStorage.getItem("ss_news")||"null");
+  if(cached && Array.isArray(cached.items) && cached.items.length){
+   showNews(cached.items);
+   $("newsStatus").textContent=
+    "Gespeicherte Nachrichten · "+
+    new Date(cached.at).toLocaleString("de-AT");
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+
+async function refreshNews(){
+ const b=$("loadNews");
+ b.disabled=true;
+ b.textContent="Lade Nachrichten …";
+ $("newsStatus").textContent="Live-Abruf läuft …";
+
+ try{
+  const response=await fetch(
+   PROXY_URL.replace(/\/$/,"")+"/news",
+   {cache:"no-store"}
+  );
+
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const data=await response.json();
+
+  // Unterstützt eine direkte Liste oder ein Objekt mit items/news.
+  let items=Array.isArray(data)
+   ?data
+   :Array.isArray(data.items)
+    ?data.items
+    :Array.isArray(data.news)
+     ?data.news
+     :[];
+
+  if(!items.length)throw new Error("Keine Nachrichten im Feed gefunden");
+
+  showNews(items);
+  saveNews(items);
+
+  $("newsStatus").textContent=
+   "Live-Daten empfangen · "+
+   new Date().toLocaleTimeString("de-AT");
+
+ }catch(e){
+  $("newsStatus").textContent="Live-Abruf fehlgeschlagen: "+e.message;
+
+  if(!showCachedNews()){
+   $("newsList").innerHTML=
+    '<div class="empty">Keine Nachrichten verfügbar. Bitte Verbindung prüfen und erneut versuchen.</div>';
+  }
+ }
+
+ b.disabled=false;
+ b.textContent="Nachrichten aktualisieren";
+}
+
+$("loadNews").onclick=refreshNews;
+
+// METAR / TAF
+function explain(s){
+ const out=[];
+
+ let w=s.match(/\b( VRB|\d{3})(\d{2,3})(G\d{2,3})?KT\b/);
+ if(w)out.push(
+  "Wind: "+w[1].trim()+"° mit "+w[2]+" kt"+
+  (w[3]?" Böen "+w[3].slice(1)+" kt":"")
+ );
+
+ let td=s.match(/\b(M?\d{2})\/(M?\d{2})\b/);
+ if(td)out.push(
+  "Temperatur "+td[1].replace("M","−")+" °C, Taupunkt "+
+  td[2].replace("M","−")+" °C"
+ );
+
+ if(s.includes("CAVOK"))
+  out.push("CAVOK: gemeldete Sicht mindestens 10 km und keine relevanten Wetter- oder Wolkenhindernisse.");
+
+ if(s.includes("NOSIG"))
+  out.push("NOSIG: in den nächsten zwei Stunden keine signifikante Änderung erwartet.");
+
+ if(/\bRA\b/.test(s))out.push("Regen gemeldet.");
+ if(/\bSN\b/.test(s))out.push("Schnee gemeldet.");
+
+ return out.length
+  ?out.join(" · ")
+  :"Automatische Erklärung begrenzt – bitte Rohmeldung beachten.";
+}
 
 async function fetchProduct(kind){
-  if(PROXY_URL === "WORKER_URL_HIER_EINTRAGEN") throw new Error("Vermittlungsdienst noch nicht eingerichtet");
-  const response = await fetch(PROXY_URL.replace(/\/$/,'') + "/" + kind, {cache:"no-store"});
-  if(!response.ok) throw new Error("HTTP " + response.status);
-  const body = (await response.text()).trim();
-  if(!body) throw new Error("Keine Daten empfangen");
-  return body;
+ const response=await fetch(
+  PROXY_URL.replace(/\/$/,"")+"/"+kind,
+  {cache:"no-store"}
+ );
+
+ if(!response.ok)throw new Error("HTTP "+response.status);
+
+ const body=(await response.text()).trim();
+ if(!body)throw new Error("Keine Daten empfangen");
+
+ return body;
 }
-function saveCached(key, value){try{localStorage.setItem(key,JSON.stringify({value,at:new Date().toISOString()}));}catch(e){}}
-function showCached(key, target, stamp){
-  try{
-    const c=JSON.parse(localStorage.getItem(key)||"null");
-    if(c && c.value){$(target).textContent=c.value;$(stamp).textContent="Gespeichert "+new Date(c.at).toLocaleString("de-AT");return true;}
-  }catch(e){}
-  return false;
+
+function saveCached(key,value){
+ try{
+  localStorage.setItem(key,JSON.stringify({
+   value,
+   at:new Date().toISOString()
+  }));
+ }catch(e){}
 }
+
+function showCached(key,target,stamp){
+ try{
+  const c=JSON.parse(localStorage.getItem(key)||"null");
+  if(c&&c.value){
+   $(target).textContent=c.value;
+   $(stamp).textContent="Gespeichert "+
+    new Date(c.at).toLocaleString("de-AT");
+   return true;
+  }
+ }catch(e){}
+ return false;
+}
+
 async function refreshWeather(){
-  const b=$('loadMetar'); b.disabled=true; b.textContent='Aktualisiere …';
-  $('metarStatus').textContent='Live-Abruf läuft …';
-  $('tafStatus').textContent='Live-Abruf läuft …';
-  let metarOk=false, tafOk=false;
-  try{
-    const raw=await fetchProduct("metar");
-    $('metarRaw').textContent=raw;
-    $('metarDecoded').textContent=explain(raw);
-    $('metarStamp').textContent='LIVE · '+new Date().toLocaleTimeString('de-AT');
-    $('metarStatus').textContent='Live-Daten erfolgreich empfangen';
-    saveCached('ss_metar',raw); metarOk=true;
-  }catch(e){
-    $('metarStatus').textContent='Live-Abruf fehlgeschlagen: '+e.message;
-    if(!showCached('ss_metar','metarRaw','metarStamp')) $('metarRaw').textContent='Noch keine gespeicherten METAR-Daten.';
-    $('metarDecoded').textContent='Offline-Anzeige – Zeitstempel beachten.';
-  }
-  try{
-    const raw=await fetchProduct("taf");
-    $('tafRaw').textContent=raw;
-    $('tafStamp').textContent='LIVE · '+new Date().toLocaleTimeString('de-AT');
-    $('tafStatus').textContent='Live-TAF erfolgreich empfangen';
-    saveCached('ss_taf',raw); tafOk=true;
-  }catch(e){
-    $('tafStatus').textContent='TAF-Live-Abruf fehlgeschlagen: '+e.message;
-    if(!showCached('ss_taf','tafRaw','tafStamp')) $('tafRaw').textContent='Noch keine gespeicherten TAF-Daten.';
-  }
-  if(metarOk || tafOk) $('metarStatus').textContent=(metarOk?'METAR live':'METAR offline')+' · '+(tafOk?'TAF live':'TAF offline');
-  b.disabled=false; b.textContent='METAR / TAF aktualisieren';
+ const b=$("loadMetar");
+ b.disabled=true;
+ b.textContent="Aktualisiere …";
+
+ $("metarStatus").textContent="Live-Abruf läuft …";
+ $("tafStatus").textContent="Live-Abruf läuft …";
+
+ let metarOk=false;
+ let tafOk=false;
+
+ try{
+  const raw=await fetchProduct("metar");
+  $("metarRaw").textContent=raw;
+  $("metarDecoded").textContent=explain(raw);
+  $("metarStamp").textContent="LIVE · "+
+   new Date().toLocaleTimeString("de-AT");
+  $("metarStatus").textContent="Live-Daten erfolgreich empfangen";
+  saveCached("ss_metar",raw);
+  metarOk=true;
+ }catch(e){
+  $("metarStatus").textContent="Live-Abruf fehlgeschlagen: "+e.message;
+  if(!showCached("ss_metar","metarRaw","metarStamp"))
+   $("metarRaw").textContent="Noch keine gespeicherten METAR-Daten.";
+  $("metarDecoded").textContent="Offline-Anzeige – Zeitstempel beachten.";
+ }
+
+ try{
+  const raw=await fetchProduct("taf");
+  $("tafRaw").textContent=raw;
+  $("tafStamp").textContent="LIVE · "+
+   new Date().toLocaleTimeString("de-AT");
+  $("tafStatus").textContent="Live-TAF erfolgreich empfangen";
+  saveCached("ss_taf",raw);
+  tafOk=true;
+ }catch(e){
+  $("tafStatus").textContent="TAF-Live-Abruf fehlgeschlagen: "+e.message;
+  if(!showCached("ss_taf","tafRaw","tafStamp"))
+   $("tafRaw").textContent="Noch keine gespeicherten TAF-Daten.";
+ }
+
+ if(metarOk||tafOk){
+  $("metarStatus").textContent=
+   (metarOk?"METAR live":"METAR offline")+" · "+
+   (tafOk?"TAF live":"TAF offline");
+ }
+
+ b.disabled=false;
+ b.textContent="METAR / TAF aktualisieren";
 }
-$('loadMetar').textContent='METAR / TAF aktualisieren';
-$('loadMetar').onclick=refreshWeather;
-$('incident').value=localStorage.getItem('ss_incident')||'';
-$('saveIncident').onclick=()=>{localStorage.setItem('ss_incident',$('incident').value);$('incidentState').textContent='Gespeichert: lokal auf diesem Gerät.'};
-let logs=[];try{logs=JSON.parse(localStorage.getItem('ss_logs')||'[]')}catch(e){logs=[]}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function drawLogs(){$('logList').innerHTML=logs.length?logs.slice().reverse().map(x=>`<div class="item"><strong>${esc(x.type)} · ${esc(x.date)}</strong><p>${esc(x.freq||'Keine Frequenz')}<br>${esc(x.text)}</p></div>`).join(''):'Noch keine Einträge.'}
-$('addObs').onclick=()=>{const t=$('obsText').value.trim();if(!t){$('obsText').focus();return}logs.push({date:new Date().toLocaleString('de-AT'),type:$('obsType').value,freq:$('obsFreq').value.trim(),text:t});localStorage.setItem('ss_logs',JSON.stringify(logs));$('obsText').value='';$('obsFreq').value='';drawLogs()};
-$('exportLog').onclick=()=>{const csv='Datum;Kategorie;Frequenz;Notiz\n'+logs.map(x=>[x.date,x.type,x.freq,x.text].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='signal-lab.csv';a.click();URL.revokeObjectURL(a.href)};
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+$("loadMetar").onclick=refreshWeather;
+
+// SIGNAL LAB
+$("obsText").value="";
+$("obsFreq").value="";
+
+let logs=[];
+try{
+ logs=JSON.parse(localStorage.getItem("ss_logs")||"[]");
+}catch(e){
+ logs=[];
+}
+
+function drawLogs(){
+ $("logList").innerHTML=logs.length
+  ?logs.slice().reverse().map(x=>
+   `<div class="item">
+    <strong>${esc(x.type)} · ${esc(x.date)}</strong>
+    <p>${esc(x.freq||"Keine Frequenz")}<br>${esc(x.text)}</p>
+   </div>`
+  ).join("")
+  :"Noch keine Einträge.";
+}
+
+$("addObs").onclick=()=>{
+ const t=$("obsText").value.trim();
+ if(!t){
+  $("obsText").focus();
+  return;
+ }
+
+ logs.push({
+  date:new Date().toLocaleString("de-AT"),
+  type:$("obsType").value,
+  freq:$("obsFreq").value.trim(),
+  text:t
+ });
+
+ localStorage.setItem("ss_logs",JSON.stringify(logs));
+ $("obsText").value="";
+ $("obsFreq").value="";
+ drawLogs();
+};
+
+$("exportLog").onclick=()=>{
+ const csv="Datum;Kategorie;Frequenz;Notiz\n"+
+ logs.map(x=>
+  [x.date,x.type,x.freq,x.text]
+   .map(v=>'"'+String(v).replace(/"/g,'""')+'"')
+   .join(";")
+ ).join("\n");
+
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(
+  new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})
+ );
+ a.download="signal-lab.csv";
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
+// START
 drawLogs();
+refreshNews();
 refreshWeather();
-setInterval(refreshWeather, 5*60*1000);
+
+setInterval(refreshNews,5*60*1000);
+setInterval(refreshWeather,5*60*1000);
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
+}
 </script>
-</body></html>
+
+</body>
+</html>
+
